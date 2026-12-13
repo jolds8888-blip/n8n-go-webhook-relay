@@ -1,0 +1,71 @@
+{
+  "name": "01 - Verified Webhook Ops Router -> Telegram",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ops-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "ops-webhook",
+      "name": "Relay Webhook (ops-events)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.severity }}",
+              "operation": "equals",
+              "value2": "critical"
+            }
+          ]
+        }
+      },
+      "id": "sev-switch",
+      "name": "Filter Critical Events",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=[CRITICAL OPS] {{ $json.body.service }}: {{ $json.body.message }}"
+      },
+      "id": "tg-critical",
+      "name": "Alert Operator on Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [740, 240]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=[INFO] {{ $json.body.service }}: {{ $json.body.message }}"
+      },
+      "id": "tg-info",
+      "name": "Log Standard Digest",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [740, 380]
+    }
+  ],
+  "connections": {
+    "Relay Webhook (ops-events)": {
+      "main": [[{"node": "Filter Critical Events", "type": "main", "index": 0}]]
+    },
+    "Filter Critical Events": {
+      "main": [
+        [{"node": "Alert Operator on Telegram", "type": "main", "index": 0}],
+        [{"node": "Log Standard Digest", "type": "main", "index": 0}]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

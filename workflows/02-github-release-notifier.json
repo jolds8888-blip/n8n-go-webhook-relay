@@ -1,0 +1,36 @@
+{
+  "name": "02 - GitHub Release & Push Notifier (HMAC Verified)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "github-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "gh-webhook",
+      "name": "Relay Webhook (github-events)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=Repository: {{ $json.body.repository.full_name }}\nRef: {{ $json.body.ref }}\nPusher: {{ $json.body.pusher.name }}"
+      },
+      "id": "gh-telegram",
+      "name": "Notify Telegram Channel",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [540, 300]
+    }
+  ],
+  "connections": {
+    "Relay Webhook (github-events)": {
+      "main": [[{"node": "Notify Telegram Channel", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

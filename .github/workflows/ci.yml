@@ -1,0 +1,21 @@
+name: Go Relay CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+      - name: Run race-detector unit & integration tests
+        run: go test -v -race ./...
+      - name: Build zero-dependency binary
+        run: go build -o bin/n8n-relay ./cmd/n8n-relay
+      - name: Validate n8n workflow JSON files
+        run: python3 -c "import glob, json; [json.load(open(p)) for p in glob.glob('workflows/*.json')]; print('Workflows OK')"

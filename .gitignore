@@ -1,0 +1,5 @@
+bin/
+dlq_data/
+.env
+*.tmp
+.DS_Store
