@@ -18,7 +18,7 @@
 </p>
 
 <p>
-  <a href="https://t.me/dmitry_vac"><img src="https://img.shields.io/badge/Telegram-@dmitry__vac-10b981?style=flat-square&logo=telegram&logoColor=white" alt="Telegram @dmitry_vac"></a>
+  <a href="https://t.me/dmitry_vac"><img src="https://img.shields.io/badge/Telegram-10b981?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
   <img src="https://img.shields.io/badge/Backend-Pure_Go_1.21_Stdlib-0284c7?style=flat-square" alt="Pure Go">
   <img src="https://img.shields.io/badge/Workflows-n8n_JSON_Included-0d9488?style=flat-square" alt="n8n Workflows">
 </p>
@@ -110,4 +110,4 @@ go build -o bin/n8n-relay ./cmd/n8n-relay
 ## 🤝 Custom n8n &amp; Go Automation Engineering
 
 > Need custom **n8n production workflows, high-throughput Go webhook gateways, Telegram operational bots, or AI agent pipelines**?
-> Message directly on Telegram: **[`t.me/dmitry_vac`](https://t.me/dmitry_vac)** (`@dmitry_vac`) or browse the full ecosystem on [@jolds8888-blip](https://github.com/jolds8888-blip).
+> Reach out directly via the **[Telegram](https://t.me/dmitry_vac)** button or explore the full ecosystem on [@jolds8888-blip](https://github.com/jolds8888-blip).
